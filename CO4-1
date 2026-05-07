@@ -1,0 +1,12 @@
+#1import hmac
+import hashlib
+
+def apply_ah_hmac(packet_data, secret_key):
+    h = hmac.new(secret_key.encode(), packet_data.encode(), hashlib.sha256)
+    return h.hexdigest()
+
+packet = "SRC=10.0.0.1;DST=10.0.0.2;DATA=HelloWorld"
+key = "mysecretkey123"
+
+auth_code = apply_ah_hmac(packet, key)
+print("IP Packet:", packet)
